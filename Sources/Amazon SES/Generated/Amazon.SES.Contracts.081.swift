@@ -47,7 +47,7 @@ extension AmazonSESContracts.API.V2.Email.Tags.UntagResource: HTTP.Acknowledged 
     public static var route: HTTP.Route<Input> {
         .delete
         "v2/email/tags"
-        HTTP.Query.form(AmazonSESContracts.API.V2.Email.Tags.Request.UntagResourceQuery.self).atLeast(1, "TagKeys") { $0.tagKeys.count }
+        HTTP.Query.form(AmazonSESContracts.API.V2.Email.Tags.Request.UntagResourceQuery.self).minimum(1, "TagKeys") { $0.tagKeys.count }
     }
 }
 
