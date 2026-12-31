@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/main/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json",
+    "file": "Tests/Fixtures/smithy.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/main/NOTICE",
+    "file": "Tests/Fixtures/NOTICE",
+    "unchanged": true
+  }
+]
