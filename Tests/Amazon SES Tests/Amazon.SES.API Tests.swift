@@ -16,9 +16,7 @@ extension `Amazon.SES.API Tests` {
     func `each request and reply of the model is read and written as Amazon states it`(example: Example) async throws {
         // SAFETY: a Mutex, not an actor: it guards one short write and one read of this request, none across an await; no atomic holds it.
         let sent = Mutex<HTTP.Router.Request?>(nil)
-        var reply: [UInt8] = []
-        if let output = example.output { try JSON.coder.serialize(output, into: &reply) }
-        let answered = reply.map(Byte.init(bitPattern:))
+        let answered: [Byte] = try example.output.map { output in try JSON.coder.serialize(output) } ?? []
         let ses = Amazon.SES.API(sending: { (request: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
             sent.withLock { $0 = request }
             return HTTP.Router.Response(status: .ok, headers: [], content: answered)

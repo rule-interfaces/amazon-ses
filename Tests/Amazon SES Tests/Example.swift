@@ -42,7 +42,7 @@ extension Example {
                         title: example["title"].value.string ?? "",
                         method: http["method"].value.string ?? "",
                         path: path,
-                        body: members.isEmpty ? nil : try Self.sent(JSON.object(members)),
+                        body: members.isEmpty ? nil : Self.sent(JSON.object(members)),
                         output: example["output"].isNull ? Optional<JSON>.none : example["output"]
                     )
                 )
@@ -51,10 +51,8 @@ extension Example {
         return examples
     }
 
-    static func sent(_ input: JSON) throws -> String {
-        var content: [UInt8] = []
-        try JSON.coder.serialize(input, into: &content)
-        return String(decoding: content, as: UTF8.self)
+    static func sent(_ input: JSON) -> String {
+        input.serialize()
             .replacing("\"2023-07-01T00:00:00Z\"", with: "1688169600")
             .replacing("\"2023-07-02T00:00:00Z\"", with: "1688256000")
     }

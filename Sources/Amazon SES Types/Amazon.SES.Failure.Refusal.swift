@@ -46,13 +46,13 @@ extension Amazon.SES.Failure.Refusal: Coding {
         buffer.content = nil
         buffer.headers.remove(.contentType)
         guard let reason else { return }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Amazon.SES.Failure.Explanation.coder.serialize(.init(type: reason.code, message: reason.message), into: &text)
+            text = try Amazon.SES.Failure.Explanation.coder.serialize(.init(type: reason.code, message: reason.message))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
         if let request = reason.request { buffer.headers.append(HTTP.Field(name: Self.request, value: .init(unchecked: request))) }
     }
