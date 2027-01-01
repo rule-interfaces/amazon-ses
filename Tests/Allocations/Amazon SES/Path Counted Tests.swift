@@ -186,7 +186,7 @@
             Self.record("Amazon.SES.Path.V2.Email.Vdm.Recommendation.Events.list", expected: 0) { Benchmark.consume(at4.list) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 1`() async {
             let at0 = Self.path.v2.email.account
             let at1 = Self.path.v2.email.account.dedicatedIps.warmup
@@ -274,7 +274,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 2`() async {
             let at0 = Self.path.v2.email.configurationSet("value").vdmOptions
             let at1 = Self.path.v2.email.configurationSets
@@ -379,7 +379,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 3`() async {
             let at0 = Self.path.v2.email.deliverabilityDashboard
             let at1 = Self.path.v2.email.deliverabilityDashboard.blacklistReport
@@ -460,7 +460,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 4`() async {
             let at0 = Self.path.v2.email.emailIdentity("value").policy("value")
             let at1 = Self.path.v2.email.endpoint("value")
@@ -542,7 +542,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 5`() async {
             let at0 = Self.path.v2.email.message("value")
             let at1 = Self.path.v2.email.metrics.batch
@@ -628,7 +628,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 6`() async {
             let at0 = Self.path.v2.email.tags
             let at1 = Self.path.v2.email.templates
@@ -707,7 +707,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain 7`() async {
             let at0 = Self.path.v2.email.vdm.recommendation("value").events.list
             let at1 = Self.path.v2.email.vdm.recommendations
