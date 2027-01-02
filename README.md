@@ -39,6 +39,14 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Amazon SES Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
+
+A call has Amazon's own operation name, and stands where its address puts it: `sendEmail` is `ses.v2.email.outboundEmails.sendEmail(_:)`. `Amazon.SES.client(credential:region:now:over:)` signs each call.
+
+What Amazon's model calls sensitive, such as a DKIM private key, a contact's attributes and the subject of a message's insights, prints as `hidden`, and a failure holds no part of a reply it could not read. The model does not call the recipients or the body of an email sensitive: those print.
+
 ## Products
 
 - `Amazon SES` (library)
@@ -1259,9 +1267,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/smithy.json` is Amazon's own model of the service, copied unchanged each week from [aws/api-models-aws](https://github.com/aws/api-models-aws/blob/main/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, with Amazon's notice in `Tests/Fixtures/NOTICE`; so does `Tests/Fixtures/openapi.json`, which [amazon-smithy](https://github.com/rule-codes/amazon-smithy) makes from it. The licences of this package cover only what we add. This package is independent of Amazon, which neither makes nor endorses it.
-
-`swift run --traits Generator "Amazon SES Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
-
-A call has Amazon's own operation name, and stands where its address puts it: `sendEmail` is `ses.v2.email.outboundEmails.sendEmail(_:)`. `Amazon.SES.client(credential:region:now:over:)` signs each call.
-
-What Amazon's model calls sensitive, such as a DKIM private key, a contact's attributes and the subject of a message's insights, prints as `hidden`, and a failure holds no part of a reply it could not read. The model does not call the recipients or the body of an email sensitive: those print.
